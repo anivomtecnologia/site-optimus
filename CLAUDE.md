@@ -27,6 +27,9 @@ src/capturas/                      FONTE das imagens da galeria: capturas origin
 src/build.py                       monta tudo (só usa a biblioteca padrão do Python)
 src/check.py                       conferência rápida (ids, âncoras, labels, imagens)
 .vercelignore                      impede que src/, CLAUDE.md e README.md sejam publicados
+robots.txt · sitemap.xml           para o Google: libera tudo e lista as páginas (atualize o sitemap.xml ao criar ou remover uma página)
+favicon.ico · apple-touch-icon.png ícone da Optimus para o Google, o Safari e a tela de início do celular
+img/og-*.jpg                       imagens de compartilhamento (1200×630) da página principal, do Marca-texto e do gabaritaPDF
 ```
 
 ## Como fazer uma mudança
@@ -58,6 +61,14 @@ src/check.py                       conferência rápida (ids, âncoras, labels, 
 - **Não instalar o trecho de evento "Compra" (`AW-18473282453/F_JNCKCYsoQdEJXX3-hE`) como o Google entrega.** O site não vende nada: o pagamento é feito na Stone, por links de pagamento, e a compra não volta para o site. Em carregamento de página ele contaria uma "compra" a cada visita e sujaria o lance automático da campanha. A medição certa no site é o **clique** nos botões "Testar grátis" / "Começar o teste grátis", com uma ação de conversão própria criada no Google Ads (o código dela é diferente do da "Compra").
 - **Conversão por clique (feita):** clicar em qualquer link para a Chrome Web Store ou para a loja do Firefox (`addons.mozilla.org`) dispara a conversão `Clique em Testar grátis` (`AW-18473282453/7kSdCMKMmJYdEJXX3-hE`; categoria Inscrição, principal, valor simbólico R$ 1, contagem "Uma"). O código está no `<script>` do fim de `marca-texto-web.html` (o painel embutido no `index.html` não tem esse script; ele já não é acessível por botão). Os links abrem na mesma aba, então o código segura a navegação até o Google registrar o clique (máx. 600 ms). Para medir os botões "Assinar" (Stone), criar outra conversão (categoria "Clique de saída", secundária) e repetir o mesmo padrão.
 - **Decisão do dono (8/out/2026): sem banner de cookies e sem botões de aceitar/recusar.** A transparência é feita pela Política de Privacidade do site (`src/docs/privacidade-site.html` → `privacidade-optimus.html`, com link no rodapé do site e do Marca-texto), que informa o uso da tag do Google, das fontes do Google e da hospedagem, e adota o **legítimo interesse** (art. 7º, IX, LGPD) como base legal, com instruções para limitar a medição. A tag carrega sempre. O texto diz que o site não grava cookies próprios: se isso mudar, ou se passar a usar remarketing, outra ferramenta de medição ou novo serviço de terceiros, **atualize essa política**.
+
+## Compartilhamento e Google (item 19 da auditoria, dez/2026)
+
+- Cada página tem `canonical`, `og:url`, `og:image` (1200×630, JPG, endereço completo com `www`) e `twitter:card`: `src/head.html` (página principal, `img/og-optimus.jpg`), `marca-texto-web.html` (`img/og-marca-texto.jpg`) e `gabarita-pdf.html` (`img/og-gabarita.jpg`). As imagens foram desenhadas em HTML com as cores e fontes de cada marca (não são capturas de tela).
+- As páginas legais herdam o `<head>` do Marca-texto: o build tira delas o `canonical` e o `og:url`, e a política do site troca a imagem e o ícone pelos da Optimus.
+- Ícones: `favicon.ico` (16/32/48, para o Google) e `apple-touch-icon.png` (180) da Optimus; `img/mtw-icon-180.png` e `img/gab-icon-180.png` para as páginas do Marca-texto e do gabaritaPDF. O favicon em SVG embutido continua em cada página.
+- `robots.txt` e `sitemap.xml` na raiz. Os endereços do sitemap levam `.html` (a Vercel não tem `cleanUrls` neste projeto).
+- **A Política de Privacidade do site não cita nem vincula o gabaritaPDF** (decisão do dono, 06/12/2026).
 
 ## Identidade visual
 

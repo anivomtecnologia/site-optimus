@@ -1,0 +1,4 @@
+User-agent: *
+Allow: /
+
+Sitemap: https://www.optimusaprendizado.com.br/sitemap.xml
