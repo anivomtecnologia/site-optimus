@@ -312,6 +312,13 @@ section{padding-block:clamp(72px,10vw,136px)}
 .soon{margin-top:16px;border:1.5px dashed var(--line);border-radius:24px;padding:clamp(20px,3vw,28px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .soon p{color:var(--muted);flex:1 1 320px}
 .dots{display:flex;gap:8px}.dots i{width:14px;height:14px;border-radius:50%;display:block}
+/* Inglês com Música: card "Em breve" com lista de espera (item 15, dez/2026). Violeta #7A4DF2 é a cor do app. */
+.soon-main{flex:1 1 360px;display:grid;gap:8px}
+.soon-ing p{flex:none}
+.ing-h3{display:flex;align-items:center;gap:10px;font-size:clamp(22px,2.4vw,28px)}
+.ing-h3 svg{width:1em;height:1em;flex:none;color:var(--ink)}
+.btn.ing{background:#7A4DF2;color:#fff}
+.btn.ing:hover{box-shadow:0 10px 24px -12px #7A4DF2}
 @media (max-width:900px){.built{grid-template-columns:1fr}}
 
 
@@ -568,10 +575,15 @@ footer .wrap>a:hover{color:var(--ink)}
           </div>
         </div>
       </article>
-      <div class="soon rv">
-        <span class="label">Em breve</span>
-        <p>Novas ferramentas estão a caminho e vão aparecer aqui.</p>
-        <span class="dots" aria-hidden="true"><i style="background:var(--faint)"></i><i style="background:var(--faint)"></i><i style="background:var(--faint)"></i></span>
+      <div class="soon soon-ing rv">
+        <div class="soon-main">
+          <span class="label">Em breve · Inglês</span>
+          <h3 class="ing-h3"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="13" cy="17" r="9" fill="none" stroke="currentColor" stroke-width="4.6"/><circle cx="25" cy="5.5" r="3.4" fill="#7A4DF2"/></svg>Inglês com Música</h3>
+          <p>Aprenda inglês com as músicas que você ama: letra sincronizada e traduzida, com vocabulário, gramática e conversação tirados da própria letra.</p>
+          <span class="tprice">Grátis para começar · planos a partir de R$ 34,90 por 30 dias</span>
+        </div>
+        <a class="btn ing" href="https://optimusingles.com.br/conheca#lista">Entrar na lista de espera
+          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
       </div>
     </div>
   </section>
