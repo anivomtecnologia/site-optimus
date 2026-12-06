@@ -77,6 +77,7 @@ open(p,'w',encoding='utf-8').write(s)
 # páginas avulsas (para o link da Chrome Web Store)
 head=s.split('<style>')[0]
 head=re.sub(r'<!--GTAG-->.*?<!--/GTAG-->\s*','',head,flags=re.S)  # a tag do Google Ads não vai nas páginas legais (Privacidade e Termos)
+head=re.sub(r'<link rel="canonical"[^>]*>\s*|<meta property="og:url"[^>]*>','',head)  # cada página legal é outro endereço: sem o canonical/og:url do Marca-texto
 style=re.search(r'<style>.*?</style>',s,re.S).group(0)
 for fn,title,body in [('privacidade-marca-texto-web.html','Política de Privacidade',priv),('termos-marca-texto-web.html','Termos de Uso',termos)]:
     h=head.replace('<title>Marca-texto Web · Optimus Aprendizado</title>',f'<title>{title} · Marca-texto Web</title>')
@@ -90,6 +91,10 @@ SITE_CSS=('<style>:root{--bg:#F4F5F7;--surface:#FCFCFD;--ink:#15192B;--muted:#62
           '.docbox{margin:clamp(16px,4vw,48px) auto}.pg-wrap{padding:0 12px}</style>')
 h=head.replace('<title>Marca-texto Web · Optimus Aprendizado</title>','<title>Política de Privacidade do site · Optimus Aprendizado</title>')
 h=re.sub(r'<meta name="description" content="[^"]*">','<meta name="description" content="Política de Privacidade do site da Optimus Aprendizado: cookies, Google Ads e seus direitos.">',h)
+# a política do SITE leva a imagem de compartilhamento e o ícone da Optimus (não os do Marca-texto)
+h=h.replace('og-marca-texto.jpg','og-optimus.jpg').replace('img/mtw-icon-180.png','/apple-touch-icon.png')
+h=re.sub(r'<meta property="og:title" content="[^"]*">','<meta property="og:title" content="Política de Privacidade do site · Optimus Aprendizado">',h)
+h=re.sub(r'<meta property="og:image:alt" content="[^"]*">','<meta property="og:image:alt" content="Optimus Aprendizado">',h)
 wr('privacidade-optimus.html',h+style+'\n'+SITE_CSS+'\n</head>\n<body>\n<div class="pg-wrap"><div class="docbox">'
    '<div class="dochead"><span>Optimus Aprendizado · Política de Privacidade do site</span><a class="docclose" href="./" style="text-decoration:none">Voltar</a></div>'
    f'<article class="doc">{psite}</article><div class="docfoot"></div></div></div>\n</body>\n</html>\n')
