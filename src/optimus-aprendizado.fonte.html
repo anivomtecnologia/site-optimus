@@ -291,9 +291,35 @@ section{padding-block:clamp(72px,10vw,136px)}
 .soon{margin-top:16px;border:1.5px dashed var(--line);border-radius:24px;padding:clamp(20px,3vw,28px);display:flex;flex-wrap:wrap;gap:12px 24px;align-items:center;justify-content:space-between}
 .soon p{color:var(--muted);flex:1 1 320px}
 .dots{display:flex;gap:8px}.dots i{width:14px;height:14px;border-radius:50%;display:block}
-/* Inglês com Música: card "Em breve" com lista de espera (item 15, dez/2026). Violeta #7A4DF2 é a cor do app. */
-.soon-main{flex:1 1 360px;display:grid;gap:8px}
-.soon-ing p{flex:none}
+/* Inglês com Música: card largo "em desenvolvimento · testes finais" (dez/2026). Violeta #7A4DF2 é a cor do app; só neste card. */
+#projetos .ing-card .tpts svg{color:#7A4DF2}
+.ing-status{justify-self:start;display:inline-flex;align-items:center;gap:8px;font:500 12px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#5B34C9;background:color-mix(in srgb,#7A4DF2 14%,transparent);border:1px solid color-mix(in srgb,#7A4DF2 35%,transparent);padding:6px 12px;border-radius:999px}
+.ing-status i{width:8px;height:8px;border-radius:50%;background:#7A4DF2;box-shadow:0 0 0 4px color-mix(in srgb,#7A4DF2 22%,transparent)}
+.ing-steps{list-style:none;margin:2px 0 0;padding:0;display:flex;flex-wrap:wrap;gap:8px;counter-reset:ing}
+.ing-steps li{counter-increment:ing;display:flex;align-items:center;gap:8px;font-size:14px;color:var(--muted);padding:6px 12px 6px 6px;border-radius:999px;border:1px solid var(--line)}
+.ing-steps li::before{content:counter(ing);width:22px;height:22px;border-radius:50%;display:grid;place-items:center;font:700 12px var(--f-body);background:var(--bg);border:1px solid var(--line);color:var(--muted)}
+.ing-steps li.done::before{content:"✓";background:#7A4DF2;border-color:#7A4DF2;color:#fff}
+.ing-steps li.cur{color:var(--ink);font-weight:600;border-color:#7A4DF2}
+.ing-steps li.cur::before{background:#fff;border:2px solid #7A4DF2;color:#5B34C9}
+.ing-mock{display:grid;align-content:center;gap:14px;padding:clamp(18px,3vw,30px);background:linear-gradient(160deg,#1C1438,#2B1E5C 60%,#3A2A7A);border-color:#3A2A7A;color:#EDE8FF}
+.ing-tag{position:absolute;top:12px;right:12px;font:500 10.5px var(--f-mono);letter-spacing:.08em;text-transform:uppercase;color:#CFC4FF;background:rgba(255,255,255,.08);padding:4px 8px;border-radius:999px}
+.ing-player{display:flex;align-items:center;gap:10px}
+.ing-play{width:30px;height:30px;border-radius:50%;background:#7A4DF2;position:relative;flex:none}
+.ing-play::after{content:"";position:absolute;left:12px;top:9px;border-left:9px solid #fff;border-top:6px solid transparent;border-bottom:6px solid transparent}
+.ing-bar{flex:1;height:4px;border-radius:4px;background:rgba(255,255,255,.18);overflow:hidden}
+.ing-bar i{display:block;width:38%;height:100%;background:#A78BFF}
+.ing-time{font:500 12px var(--f-mono);color:#CFC4FF}
+.ing-lyrics{display:grid;gap:6px}
+.ing-lyrics p{margin:0;font:600 clamp(14px,1.6vw,19px)/1.3 var(--f-display);color:rgba(237,232,255,.45)}
+.ing-lyrics p.now{color:#fff;font-size:clamp(16px,1.9vw,23px)}
+.ing-lyrics p.now mark{background:#7A4DF2;color:#fff;padding:0 4px;border-radius:4px}
+.ing-lyrics p.tr{font:400 clamp(13px,1.3vw,15px)/1.3 var(--f-body);color:#CFC4FF;margin-top:-2px}
+.ing-word{display:grid;gap:2px;background:rgba(255,255,255,.08);border:1px solid rgba(255,255,255,.14);border-radius:12px;padding:10px 12px;font-size:13px;color:#DCD3FF;justify-self:start;max-width:92%}
+.ing-word b{color:#fff;font:700 15px var(--f-body)}
+.ing-word em{font-style:normal;color:#fff}
+@media (max-width:620px){.ing-mock{aspect-ratio:auto;padding-top:46px}}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .ing-status,:root:not([data-theme="light"]) .ing-steps li.cur::before{color:#CFC4FF}}
+:root[data-theme="dark"] .ing-status,:root[data-theme="dark"] .ing-steps li.cur::before{color:#CFC4FF}
 .ing-h3{display:flex;align-items:center;gap:10px;font-size:clamp(22px,2.4vw,28px)}
 .ing-h3 svg{width:1em;height:1em;flex:none;color:var(--ink)}
 .btn.ing{background:#7A4DF2;color:#fff}
@@ -554,16 +580,39 @@ footer .wrap>a:hover{color:var(--ink)}
           </div>
         </div>
       </article>
-      <div class="soon soon-ing rv">
-        <div class="soon-main">
-          <span class="label">Em breve · Inglês</span>
-          <h3 class="ing-h3"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="13" cy="17" r="9" fill="none" stroke="currentColor" stroke-width="4.6"/><circle cx="25" cy="5.5" r="3.4" fill="#7A4DF2"/></svg>Inglês com Música</h3>
-          <p>Aprenda inglês com as músicas que você ama: letra sincronizada e traduzida, com vocabulário, gramática e conversação tirados da própria letra.</p>
-          <span class="tprice">Grátis para começar · planos em breve</span>
+      <article class="built ing-card rv" style="--brand:#7A4DF2">
+        <div class="built-shot ing-mock" role="img" aria-label="Exemplo ilustrativo do app: uma letra em inglês com a linha atual destacada, a tradução embaixo e uma palavra explicada">
+          <span class="ing-tag">Exemplo ilustrativo</span>
+          <div class="ing-player"><span class="ing-play" aria-hidden="true"></span><span class="ing-bar"><i></i></span><span class="ing-time">1:12</span></div>
+          <div class="ing-lyrics">
+            <p class="past">Every morning I open the window</p>
+            <p class="now">I keep <mark>learning</mark> something new</p>
+            <p class="tr">Eu continuo aprendendo algo novo</p>
+            <p class="next">One word at a time, one line at a time</p>
+          </div>
+          <div class="ing-word"><b>learning</b><span>aprendendo · <em>keep + -ing</em>: continuar fazendo algo</span></div>
         </div>
-        <a class="btn ing" href="https://optimusingles.com.br/conheca#lista">Entrar na lista de espera
-          <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-      </div>
+        <div class="built-body">
+          <span class="ing-status"><i aria-hidden="true"></i>Em desenvolvimento · testes finais</span>
+          <h3 class="ing-h3"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="13" cy="17" r="9" fill="none" stroke="currentColor" stroke-width="4.6"/><circle cx="25" cy="5.5" r="3.4" fill="#7A4DF2"/></svg>Inglês com Música</h3>
+          <p class="tprom">Aprenda inglês com as músicas que você ama: letra sincronizada e traduzida, com vocabulário, gramática e conversação tirados da própria letra.</p>
+          <ul class="tpts">
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Letra sincronizada com a música, linha por linha</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Tradução de cada trecho, sem sair da letra</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Vocabulário, gramática e conversação tirados da própria música</span></li>
+          </ul>
+          <ol class="ing-steps" aria-label="Andamento do app">
+            <li class="done">Desenvolvimento</li>
+            <li class="cur">Testes finais</li>
+            <li>Lançamento</li>
+          </ol>
+          <div class="built-actions">
+            <a class="btn ing" href="https://optimusingles.com.br/conheca#lista">Entrar na lista de espera
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span class="tprice">Ainda não está aberto ao público. Entre na lista para ser avisado no lançamento. Grátis para começar · planos em breve.</span>
+          </div>
+        </div>
+      </article>
     </div>
   </section>
 
