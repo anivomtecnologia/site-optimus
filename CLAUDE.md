@@ -28,6 +28,7 @@ src/build.py                       monta tudo (só usa a biblioteca padrão do P
 src/check.py                       conferência rápida (ids, âncoras, labels, imagens)
 .vercelignore                      impede que src/, CLAUDE.md e README.md sejam publicados
 robots.txt · sitemap.xml           para o Google: libera tudo e lista as páginas (atualize o sitemap.xml ao criar ou remover uma página)
+vercel.json                        só cabeçalhos de segurança (HSTS, nosniff, Referrer-Policy, Permissions-Policy; dez/2026). Sem bloqueio de moldura (X-Frame-Options) e sem CSP: o site não tem login nem formulário, e uma CSP poderia derrubar a tag do Google Ads e as fontes
 favicon.ico · apple-touch-icon.png ícone da Optimus para o Google, o Safari e a tela de início do celular
 img/og-*.jpg                       imagens de compartilhamento (1200×630) da página principal, do Marca-texto e do gabaritaPDF
 ```
