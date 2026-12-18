@@ -4,17 +4,6 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
 <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='84 108 156 148' role='img' aria-label='Marca-texto Web'%3E%3Crect x='91' y='203' width='141' height='34' rx='5' transform='rotate%28-4 161.5 220%29' fill='%23F7DC74'/%3E%3Ccircle cx='161.5' cy='187' r='49' fill='none' stroke='%23181B2E' stroke-width='22'/%3E%3Ccircle cx='218' cy='131' r='15' fill='%23F2C230'/%3E%3C/svg%3E">
-<!--GTAG-->
-<!-- Google tag (gtag.js): conta Google Ads da ANIVOM (AW-18473282453) -->
-<script async src="https://www.googletagmanager.com/gtag/js?id=AW-18473282453"></script>
-<script>
-  window.dataLayer = window.dataLayer || [];
-  function gtag(){dataLayer.push(arguments);}
-  gtag('js', new Date());
-
-  gtag('config', 'AW-18473282453');
-</script>
-<!--/GTAG-->
 <title>Marca-texto Web · Optimus Aprendizado</title>
 <meta name="description" content="Grife e anote em qualquer site e nos seus PDFs. Nas leis e atos normativos, ainda tem sumário e o artigo citado na hora. Pastas, backup e impressão em A4. Teste grátis de 7 dias com o seu e-mail.">
 <meta property="og:type" content="website"><meta property="og:title" content="Marca-texto Web · Optimus Aprendizado"><meta property="og:description" content="Grife sites, leis e PDFs como no papel. Chrome e Firefox."><meta property="og:locale" content="pt_BR">
@@ -693,20 +682,6 @@ footer .wrap{display:flex;justify-content:space-between;gap:16px;flex-wrap:wrap}
   const m=document.getElementById('install-top'); if(!m) return;
   document.addEventListener('click',e=>{ if(m.open&&!m.contains(e.target)) m.open=false; });
   document.addEventListener('keydown',e=>{ if(e.key==='Escape'&&m.open){ m.open=false; m.querySelector('summary').focus(); } });
-})();
-/* Google Ads: conversão "Clique em Testar grátis" (clique em qualquer link para a Chrome Web Store ou para a loja do Firefox).
-   Os links abrem na mesma aba: a página só segue depois de o Google registrar o clique (ou em 600 ms). */
-(function(){
-  const ID='AW-18473282453/7kSdCMKMmJYdEJXX3-hE';
-  const link=e=>e.target.closest&&e.target.closest('a[href^="https://chromewebstore.google.com/"],a[href^="https://addons.mozilla.org/"]');
-  document.addEventListener('click',function(e){
-    const a=link(e); if(!a||typeof gtag!=='function'||e.defaultPrevented) return;
-    const parte=a.target==='_blank'||e.ctrlKey||e.metaKey||e.shiftKey||e.altKey||e.button!==0;
-    if(parte||!window.google_tag_manager){ gtag('event','conversion',{send_to:ID}); return; }   // outra aba, ou tag bloqueada: não segura a navegação
-    e.preventDefault(); let foi=false; const vai=function(){ if(foi) return; foi=true; location.href=a.href; };
-    gtag('event','conversion',{send_to:ID,event_callback:vai}); setTimeout(vai,600);
-  });
-  document.addEventListener('auxclick',function(e){ if(e.button===1&&link(e)&&typeof gtag==='function') gtag('event','conversion',{send_to:ID}); });   // clique do meio
 })();
 </script>
 </body>
