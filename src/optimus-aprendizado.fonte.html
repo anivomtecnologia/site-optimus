@@ -256,6 +256,9 @@ section{padding-block:clamp(72px,10vw,136px)}
 .tstep{display:flex;align-items:center;gap:12px}
 .tstep b{width:34px;height:34px;border-radius:50%;display:grid;place-items:center;font:800 16px var(--f-display);flex:none}
 .tstep .n1{background:#F2C230;color:#1D1D1F}.tstep .n2{background:#6E1A2B;color:#fff}
+.tstep .ni{background:#7A4DF2;color:#fff}.tstep .ni svg{width:18px;height:18px}
+a.tstep{color:inherit;text-decoration:none}a.tstep:hover .tname{text-decoration:underline;text-underline-offset:4px}
+.tsep{width:1px;align-self:stretch;background:var(--line)}
 .tname{display:block;font:800 18px/1.2 var(--f-display);letter-spacing:-.01em}
 .tlab{display:block;font:500 12px var(--f-mono);letter-spacing:.1em;text-transform:uppercase;color:var(--muted)}
 .tarrow{font-size:22px;color:var(--muted)}
@@ -272,7 +275,7 @@ section{padding-block:clamp(72px,10vw,136px)}
 .gab-h3{display:flex;align-items:center;gap:12px}
 .gab-h3 .opt-o{width:1.05em;height:auto;flex:none;color:var(--ink)}
 @media (max-width:900px){#projetos .built.flip{grid-template-columns:1fr}#projetos .built.flip .built-shot{order:0}}
-@media (max-width:620px){.tarrow{display:none}}
+@media (max-width:620px){.tarrow,.tsep{display:none}}
 .gab-h3{font-family:Georgia,'Times New Roman',serif;font-weight:700;letter-spacing:-.01em}
 .gab-h3 i{color:#6E1A2B}
 @media (prefers-color-scheme: dark){:root:not([data-theme="light"]) .gab-h3 i{color:#E9A3B1}}
@@ -535,15 +538,52 @@ footer .wrap>a:hover{color:var(--ink)}
       <div class="sec-head rv">
         <span class="label">Nossas ferramentas</span>
         <h2>Uma ferramenta para cada etapa do estudo.</h2>
-        <p>Cada ferramenta da Optimus resolve uma parte do caminho, com recursos feitos sob medida para quem estuda. Duas já estão disponíveis.</p>
+        <p>Cada ferramenta da Optimus resolve uma parte do caminho, com recursos feitos sob medida para quem estuda. Três já estão disponíveis.</p>
       </div>
       <div class="tflow rv">
-        <div class="tstep"><b class="n1">1</b><div><span class="tlab">Leia e grife</span><span class="tname">Marca-texto Web</span></div></div>
+        <a class="tstep" href="#ingles"><b class="ni"><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M9 18V6l10-2v12" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/><circle cx="6.5" cy="18" r="2.5" fill="currentColor"/><circle cx="16.5" cy="16" r="2.5" fill="currentColor"/></svg></b><div><span class="tlab">Aprenda inglês</span><span class="tname">Optimus Inglês</span></div></a>
+        <span class="tsep" aria-hidden="true"></span>
+        <a class="tstep" href="#marca-texto-web"><b class="n1">1</b><div><span class="tlab">Leia e grife</span><span class="tname">Marca-texto Web</span></div></a>
         <span class="tarrow" aria-hidden="true">→</span>
-        <div class="tstep"><b class="n2">2</b><div><span class="tlab">Treine com questões</span><span class="tname">gabaritaPDF</span></div></div>
-        <p>Grife a lei e a apostila no Marca-texto Web. Depois, transforme o mesmo PDF em questões no gabaritaPDF.</p>
+        <a class="tstep" href="#gabarita"><b class="n2">2</b><div><span class="tlab">Treine com questões</span><span class="tname">gabaritaPDF</span></div></a>
+        <p>Aprenda inglês com música no Optimus Inglês. Para leis e apostilas, grife no Marca-texto Web e, depois, transforme o mesmo PDF em questões no gabaritaPDF.</p>
       </div>
-      <article class="built rv" style="--brand:#F2C230">
+      <article class="built ing-card rv" id="ingles" style="--brand:#7A4DF2">
+        <div class="built-shot ing-mock" role="img" aria-label="Exemplo ilustrativo do app: uma letra em inglês com a linha atual destacada, a tradução embaixo e uma palavra explicada">
+          <span class="ing-tag">Exemplo ilustrativo</span>
+          <div class="ing-player"><span class="ing-play" aria-hidden="true"></span><span class="ing-bar"><i></i></span><span class="ing-time">1:12</span></div>
+          <div class="ing-lyrics">
+            <p class="past">Every morning I open the window</p>
+            <p class="now">I keep <mark>learning</mark> something new</p>
+            <p class="tr">Eu continuo aprendendo algo novo</p>
+            <p class="next">One word at a time, one line at a time</p>
+          </div>
+          <div class="ing-word"><b>learning</b><span>aprendendo · <em>keep + -ing</em>: continuar fazendo algo</span></div>
+        </div>
+        <div class="built-body">
+          <span class="tlab">Aprenda inglês com música</span>
+          <span class="ing-status"><i aria-hidden="true"></i>Já disponível · navegador, iPhone e Android</span>
+          <h3 class="ing-h3"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="13" cy="17" r="9" fill="none" stroke="currentColor" stroke-width="4.6"/><circle cx="25" cy="5.5" r="3.4" fill="#7A4DF2"/></svg>Optimus Inglês</h3>
+          <p class="tprom">Aprenda inglês com músicas criadas para ensinar e com os grandes clássicos da língua: letra sincronizada e traduzida, com vocabulário, gramática e conversação tirados da própria letra.</p>
+          <ul class="tpts">
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Trilhas Optimus: músicas criadas com IA para o aprendizado progressivo</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Clássicos do inglês em domínio público</span></li>
+            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Letra sincronizada e traduzida, com vocabulário, gramática e conversação</span></li>
+          </ul>
+          <ol class="ing-steps" aria-label="Andamento do app">
+            <li class="done">Desenvolvimento</li>
+            <li class="done">No ar no site</li>
+            <li class="done">iPhone (App Store)</li>
+            <li class="done">Android (Google Play)</li>
+          </ol>
+          <div class="built-actions">
+            <a class="btn ing" href="https://optimusingles.com.br/conheca">Começar grátis
+              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
+            <span class="tprice">Grátis para começar · Mensal R$ 39,90 ou Semestral R$ 179,90 (R$ 29,98 por mês). Funciona no navegador do computador e do celular e nos apps de iPhone (<a href="https://apps.apple.com/br/app/optimus-ingl%C3%AAs-com-m%C3%BAsica/id6850384107" target="_blank" rel="noopener">App Store</a>) e de Android (<a href="https://play.google.com/store/apps/details?id=br.com.optimusaprendizado.inglesmusica" target="_blank" rel="noopener">Google Play</a>).</span>
+          </div>
+        </div>
+      </article>
+      <article class="built rv flip" id="marca-texto-web" style="--brand:#F2C230">
         <div class="built-shot" id="shots">
           <img class="on" src="img/mtw-grifos.webp" alt="Marca-texto Web grifando artigos do Código Civil em várias cores, com a barra de ferramentas aberta" width="1280" height="800">
           <img src="img/mtw-sumario.webp" alt="Sumário navegável da lei ao lado do texto no site do Planalto" width="1280" height="800" loading="lazy">
@@ -564,7 +604,7 @@ footer .wrap>a:hover{color:var(--ink)}
           </div>
         </div>
       </article>
-      <article class="built rv flip" style="--brand:#6E1A2B">
+      <article class="built rv" id="gabarita" style="--brand:#6E1A2B">
         <div class="built-shot">
           <img class="on" src="img/gab-questao.webp" alt="Exemplo de questão de Certo ou Errado do gabaritaPDF, com o gabarito, a explicação e o trecho do material" width="1280" height="800" loading="lazy">
         </div>
@@ -577,40 +617,6 @@ footer .wrap>a:hover{color:var(--ink)}
             <a class="btn brand" href="gabarita-pdf.html" style="color:#fff">Conhecer o gabaritaPDF
               <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
             <span class="tprice">Planos a partir de R$ 21,90 por 30 dias</span>
-          </div>
-        </div>
-      </article>
-      <article class="built ing-card rv" style="--brand:#7A4DF2">
-        <div class="built-shot ing-mock" role="img" aria-label="Exemplo ilustrativo do app: uma letra em inglês com a linha atual destacada, a tradução embaixo e uma palavra explicada">
-          <span class="ing-tag">Exemplo ilustrativo</span>
-          <div class="ing-player"><span class="ing-play" aria-hidden="true"></span><span class="ing-bar"><i></i></span><span class="ing-time">1:12</span></div>
-          <div class="ing-lyrics">
-            <p class="past">Every morning I open the window</p>
-            <p class="now">I keep <mark>learning</mark> something new</p>
-            <p class="tr">Eu continuo aprendendo algo novo</p>
-            <p class="next">One word at a time, one line at a time</p>
-          </div>
-          <div class="ing-word"><b>learning</b><span>aprendendo · <em>keep + -ing</em>: continuar fazendo algo</span></div>
-        </div>
-        <div class="built-body">
-          <span class="ing-status"><i aria-hidden="true"></i>Já disponível · navegador, iPhone e Android</span>
-          <h3 class="ing-h3"><svg viewBox="0 0 30 30" aria-hidden="true"><circle cx="13" cy="17" r="9" fill="none" stroke="currentColor" stroke-width="4.6"/><circle cx="25" cy="5.5" r="3.4" fill="#7A4DF2"/></svg>Optimus Inglês</h3>
-          <p class="tprom">Aprenda inglês com músicas criadas para ensinar e com os grandes clássicos da língua: letra sincronizada e traduzida, com vocabulário, gramática e conversação tirados da própria letra.</p>
-          <ul class="tpts">
-            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Trilhas Optimus: músicas criadas com IA para o aprendizado progressivo</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Clássicos do inglês em domínio público</span></li>
-            <li><svg viewBox="0 0 24 24" fill="none" aria-hidden="true"><path d="M5 12.5l4.5 4.5L19 7.5" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"/></svg><span>Letra sincronizada e traduzida, com vocabulário, gramática e conversação</span></li>
-          </ul>
-          <ol class="ing-steps" aria-label="Andamento do app">
-            <li class="done">Desenvolvimento</li>
-            <li class="done">No ar no site</li>
-            <li class="done">iPhone (App Store)</li>
-            <li class="done">Android (Google Play)</li>
-          </ol>
-          <div class="built-actions">
-            <a class="btn ing" href="https://optimusingles.com.br/conheca">Começar grátis
-              <svg viewBox="0 0 16 16" fill="none" aria-hidden="true"><path d="M3 8h10M8.5 3.5 13 8l-4.5 4.5" stroke="currentColor" stroke-width="1.8" stroke-linecap="round" stroke-linejoin="round"/></svg></a>
-            <span class="tprice">Grátis para começar · Mensal R$ 39,90 ou Semestral R$ 179,90 (R$ 29,98 por mês). Funciona no navegador do computador e do celular e nos apps de iPhone (<a href="https://apps.apple.com/br/app/optimus-ingl%C3%AAs-com-m%C3%BAsica/id6850384107" target="_blank" rel="noopener">App Store</a>) e de Android (<a href="https://play.google.com/store/apps/details?id=br.com.optimusaprendizado.inglesmusica" target="_blank" rel="noopener">Google Play</a>).</span>
           </div>
         </div>
       </article>
